@@ -16,7 +16,6 @@ import {
   LogOut,
   ChevronDown,
   ScanLine,
-  Sparkles,
 } from "lucide-react";
 import {
   Profile,
@@ -29,6 +28,7 @@ import {
 } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/client";
 import { AuthForm } from "@/components/auth-form";
+import { SiteFooter } from "@/components/site-footer";
 
 export default function PingApp({
   initialProfile,
@@ -161,7 +161,7 @@ export default function PingApp({
     <div className="app-shell">
       <header>
         <a href="/home" className="wordmark" aria-label="Ping home">
-          ping<span>✳</span>
+          ping
         </a>
         <nav>
           <button className="how-link" onClick={() => setHelp(true)}>
@@ -294,7 +294,7 @@ export default function PingApp({
       ) : profile ? (
         <main className="home">
           <section className="intro">
-            <div className="eyebrow">
+            <div className="eyebrow home-eyebrow">
               <span /> LESS TYPING. MORE CONNECTING.
             </div>
             <h1>
@@ -337,10 +337,10 @@ export default function PingApp({
               </div>
               <div className="ping-card">
                 <div className="card-top">
-                  <span className="tiny-brand">ping✳</span>
+                  <span className="tiny-brand">ping</span>
                   <span className="live-badge">
                     <i />
-                    READY TO CONNECT
+                    Ready to connect
                   </span>
                 </div>
                 <div className="qr-holder" ref={qr}>
@@ -371,7 +371,7 @@ export default function PingApp({
             </div>
             <div className="details">
               <div className="details-heading">
-                <span className="section-label">YOUR PING</span>
+                <span className="section-label">Your Ping QR</span>
                 <span className="saved">
                   <Check size={13} /> All set
                 </span>
@@ -400,14 +400,13 @@ export default function PingApp({
                 </button>
               </div>
               <p className="privacy-note">
-                <span>↗</span> No app. No awkward contact swapping. Just hello.
+                No app. No awkward contact swapping. Just hello.
               </p>
             </div>
           </section>
           <section className="how-strip">
             <div className="strip-title">
-              From strangers
-              <br />
+              From strangers <br />
               to <span>“let’s stay in touch.”</span>
             </div>
             <div className="how-step">
@@ -434,12 +433,7 @@ export default function PingApp({
           </section>
         </main>
       ) : null}
-      <footer>
-        <span>A little Ping can go a long way.</span>
-        <span>
-          Made for meeting people. <span className="footer-flower">✳</span>
-        </span>
-      </footer>
+      <SiteFooter />
       {edit && (
         <div
           className="modal-backdrop"
@@ -526,9 +520,7 @@ export default function PingApp({
           >
             <X />
           </button>
-          <span className="wordmark">
-            ping<span>✳</span>
-          </span>
+          <span className="wordmark">ping</span>
           <div className="present-qr">
             <QRCodeSVG value={mailto(active)} size={520} marginSize={4} />
           </div>
@@ -552,7 +544,6 @@ export default function PingApp({
             >
               <X />
             </button>
-            <Sparkles className="help-icon" size={36} />
             <h2>One scan. One hello.</h2>
             <p>
               Show your QR code to someone you meet. Their camera opens an email
@@ -625,7 +616,8 @@ function EmailPreview({ profile }: { profile: Profile }) {
     <div className="email-preview">
       <div className="email-toolbar">
         <span>
-          <Mail size={15} />A NEW CONNECTION
+          <Mail size={15} />
+          New Connection
         </span>
         <span className="window-dots">•••</span>
       </div>

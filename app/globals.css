@@ -66,15 +66,6 @@ header {
   letter-spacing: -3.5px;
   line-height: 1;
 }
-.wordmark > span {
-  display: inline-block;
-  font-size: 38px;
-  color: var(--coral);
-  margin-left: 3px;
-  vertical-align: top;
-  line-height: 0.85;
-  letter-spacing: 0;
-}
 nav {
   display: flex;
   align-items: center;
@@ -150,6 +141,9 @@ nav {
   border-radius: 50%;
   background: var(--coral);
 }
+.home-eyebrow {
+  letter-spacing: 0.6px;
+}
 h1 {
   font-size: 66px;
   font-weight: 620;
@@ -215,7 +209,7 @@ h1 svg {
 }
 .live-badge {
   font-size: 7px;
-  letter-spacing: 1px;
+  letter-spacing: 0.2px;
   color: #74736a;
   display: flex;
   align-items: center;
@@ -343,7 +337,7 @@ h1 svg {
 }
 .section-label {
   font-size: 10px;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.2px;
   color: var(--muted);
 }
 .saved {
@@ -384,7 +378,7 @@ h1 svg {
   align-items: center;
   gap: 8px;
   font-size: 8px;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.2px;
   color: #89857f;
 }
 .window-dots {
@@ -480,10 +474,6 @@ h1 svg {
   text-align: center;
   margin: 19px 0 0;
 }
-.privacy-note > span {
-  color: #92849c;
-  margin-right: 4px;
-}
 .how-strip {
   margin: 50px 0 0;
   padding: 27px 28px;
@@ -545,11 +535,57 @@ footer {
   color: #a29b92;
   font-size: 10px;
 }
-.footer-flower {
-  color: #aaa095;
-  font-size: 18px;
-  vertical-align: middle;
-  margin-left: 6px;
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.footer-links a:hover {
+  color: var(--ink);
+}
+.simple-page-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.simple-page-shell > footer {
+  width: calc(100% - 24px);
+  margin-top: auto;
+}
+.simple-page {
+  width: min(620px, calc(100% - 48px));
+  margin: 90px auto;
+}
+.simple-page .eyebrow {
+  justify-content: flex-start;
+  margin: 0;
+}
+.simple-page h1 {
+  margin-bottom: 24px;
+}
+.simple-page > p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.simple-page h2 {
+  margin: 34px 0 8px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.not-found-page .primary {
+  display: inline-flex;
+  width: auto;
+  margin-top: 18px;
+}
+.not-found-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  text-align: center;
 }
 .modal-backdrop {
   position: fixed;
@@ -688,9 +724,6 @@ summary {
   color: #797168;
   line-height: 1.6;
 }
-.help-icon {
-  color: var(--coral);
-}
 .flow-page {
   max-width: 470px;
   margin: 65px auto 90px;
@@ -700,11 +733,16 @@ summary {
 .flow-page h1 {
   font-size: 45px;
   letter-spacing: -2px;
+  margin-bottom: 10px;
+}
+.auth-eyebrow {
+  letter-spacing: 0.6px;
 }
 .subheading {
   font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
+  margin: 0;
 }
 .form-card {
   background: white;
@@ -716,6 +754,7 @@ summary {
 }
 .mock-note {
   font-size: 11px !important;
+  margin: 22px 0;
   padding: 12px;
   background: #f1ecf7;
   border-radius: 7px;
@@ -823,9 +862,6 @@ summary {
   .wordmark {
     font-size: 39px;
   }
-  .wordmark > span {
-    font-size: 32px;
-  }
   nav {
     gap: 20px;
   }
@@ -894,6 +930,10 @@ summary {
     font-size: 9px;
     padding: 20px 0;
   }
+  .simple-page-shell > footer {
+    width: auto;
+    margin-top: auto;
+  }
   .how-link {
     font-size: 11px;
   }
@@ -902,7 +942,7 @@ summary {
     font-size: 12px;
   }
   .star-one {
-    left: 9px;
+    display: none;
   }
   .sticker {
     left: 0;
@@ -938,10 +978,6 @@ summary {
     font-size: 13px;
     right: 0;
   }
-  .star-one {
-    left: -8px;
-    font-size: 65px;
-  }
   .sticker {
     font-size: 10px;
     left: -5px;
@@ -954,6 +990,11 @@ summary {
   }
   footer {
     gap: 15px;
+  }
+  .footer-links {
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 7px;
   }
   .modal {
     padding: 25px;

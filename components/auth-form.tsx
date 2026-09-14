@@ -112,7 +112,7 @@ export function AuthForm({ path }: { path: string }) {
   }
   return (
     <main className="flow-page">
-      <div className="eyebrow">A GOOD HELLO GOES A LONG WAY</div>
+      <div className="eyebrow auth-eyebrow">A GOOD HELLO GOES A LONG WAY</div>
       <h1>
         {sent
           ? "Check your inbox."

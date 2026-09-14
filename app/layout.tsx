@@ -7,7 +7,8 @@ const valley = localFont({
   display: "swap",
 });
 export const metadata: Metadata = {
-  title: "Ping · Make hello last",
+  metadataBase: new URL("https://ping.jsmalls.net"),
+  title: "Ping: Make hello last",
   description:
     "A little QR code. A new connection. Your personal introduction, ready to send.",
 };
